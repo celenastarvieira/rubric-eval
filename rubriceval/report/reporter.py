@@ -47,36 +47,29 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:          #080810;
-      --surface:     #0f0f18;
-      --surface2:    #14141f;
-      --surface3:    #1a1a28;
-      --border:      #1e1e30;
-      --border2:     #252538;
-      --text:        #e4e4f0;
-      --text2:       #b0b0c8;
-      --muted:       #606078;
-      --accent:      #7c6fff;
-      --accent2:     #4ecdc4;
-      --accent3:     #a78bfa;
-      --green:       #34d399;
-      --green2:      #10b981;
-      --yellow:      #fbbf24;
-      --orange:      #f97316;
-      --red:         #f87171;
-      --red2:        #ef4444;
-      --blue:        #60a5fa;
-      --radius:      8px;
-      --radius-lg:   14px;
-      --radius-xl:   20px;
-      --shadow:      0 4px 24px rgba(0,0,0,0.5);
-      --shadow-sm:   0 2px 8px rgba(0,0,0,0.3);
+      --bg:        #09090b;
+      --surface:   #111115;
+      --surface2:  #17171c;
+      --surface3:  #1d1d24;
+      --border:    #232329;
+      --border2:   #2c2c35;
+      --text:      #e8e8f0;
+      --text2:     #8888a0;
+      --muted:     #50505f;
+      --acc:       #f97316;
+      --green:     #22c55e;
+      --red:       #f43f5e;
+      --blue:      #38bdf8;
+      --slate:     #94a3b8;
+      --radius:    8px;
+      --radius-lg: 12px;
+      --shadow:    0 4px 24px rgba(0,0,0,0.5);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -85,61 +78,58 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ─── Scrollbar ─────────────────────────────────────────────── */
+    /* ── Scrollbar ── */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
-    /* ─── Header ────────────────────────────────────────────────── */
+    /* ── Header ── */
     .header {
-      background: linear-gradient(135deg, #0d0a1f 0%, #080f1a 50%, #050d10 100%);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 28px 48px;
+      padding: 0 40px;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
       position: sticky;
       top: 0;
       z-index: 100;
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    .header-left { display: flex; align-items: center; gap: 16px; }
+    .header-left { display: flex; align-items: center; gap: 14px; }
     .header-logo {
-      font-size: 1.5rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: -0.3px;
+      color: var(--acc);
     }
-    .header-divider { width: 1px; height: 28px; background: var(--border2); }
-    .header-subtitle { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.3px; }
-    .header-right { display: flex; align-items: center; gap: 20px; }
-    .header-run-name { font-size: 0.9rem; font-weight: 600; color: var(--text2); }
-    .header-date { font-size: 0.75rem; color: var(--muted); }
+    .header-divider { width: 1px; height: 22px; background: var(--border2); }
+    .header-subtitle { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.3px; }
+    .header-right { display: flex; align-items: center; gap: 18px; }
+    .header-run-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .header-date { font-size: 0.73rem; color: var(--muted); }
     .header-duration {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       padding: 3px 10px;
       border-radius: 20px;
-      background: rgba(124,111,255,0.1);
-      border: 1px solid rgba(124,111,255,0.2);
-      color: var(--accent3);
+      background: rgba(249,115,22,0.1);
+      border: 1px solid rgba(249,115,22,0.2);
+      color: var(--acc);
     }
 
-    /* ─── Layout ────────────────────────────────────────────────── */
-    .main { max-width: 1280px; margin: 0 auto; padding: 36px 48px 80px; }
+    /* ── Layout ── */
+    .main { max-width: 1280px; margin: 0 auto; padding: 32px 40px 80px; }
 
-    /* ─── Stat Cards ────────────────────────────────────────────── */
+    /* ── Stat Cards ── */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
     @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -148,62 +138,56 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      padding: 18px 20px;
       position: relative;
       overflow: hidden;
       transition: border-color 0.2s, transform 0.15s;
     }
     .stat-card:hover { border-color: var(--border2); transform: translateY(-1px); }
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      opacity: 0.04;
-      pointer-events: none;
-    }
     .stat-card::after {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 2px;
+      border-radius: 1px 1px 0 0;
     }
-    .stat-card.pass-rate::after { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
-    .stat-card.avg-score::after { background: var(--accent3); }
+    .stat-card.pass-rate::after { background: var(--acc); }
+    .stat-card.avg-score::after { background: var(--slate); }
     .stat-card.s-passed::after  { background: var(--green); }
     .stat-card.s-failed::after  { background: var(--red); }
     .stat-card.s-total::after   { background: var(--muted); }
 
     .stat-value {
-      font-size: 2.2rem;
+      font-size: 2rem;
       font-weight: 800;
       line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       letter-spacing: -1px;
       font-variant-numeric: tabular-nums;
     }
-    .stat-card.pass-rate .stat-value { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .stat-card.avg-score .stat-value { color: var(--accent3); }
-    .stat-card.s-passed .stat-value  { color: var(--green); }
-    .stat-card.s-failed .stat-value  { color: var(--red); }
-    .stat-card.s-total .stat-value   { color: var(--text2); }
+    .stat-card.pass-rate .stat-value { color: var(--acc); }
+    .stat-card.avg-score .stat-value { color: var(--slate); }
+    .stat-card.s-passed  .stat-value { color: var(--green); }
+    .stat-card.s-failed  .stat-value { color: var(--red); }
+    .stat-card.s-total   .stat-value { color: var(--text2); }
     .stat-label {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.4px;
       color: var(--muted);
     }
 
-    /* ─── Overview Row ──────────────────────────────────────────── */
+    /* ── Overview Row ── */
     .overview-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
     @media (max-width: 700px) { .overview-row { grid-template-columns: 1fr; } }
 
-    /* ─── Donut Chart ───────────────────────────────────────────── */
+    /* ── Donut Chart ── */
     .donut-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -211,27 +195,27 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       padding: 20px 24px;
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
     .donut-wrap { position: relative; flex-shrink: 0; }
-    .donut-svg { width: 110px; height: 110px; transform: rotate(-90deg); }
-    .donut-bg   { fill: none; stroke: var(--border2); stroke-width: 14; }
-    .donut-pass { fill: none; stroke: var(--green); stroke-width: 14; stroke-linecap: round; transition: stroke-dasharray 1s cubic-bezier(0.4,0,0.2,1); }
-    .donut-fail { fill: none; stroke: var(--red); stroke-width: 14; stroke-linecap: round; transition: stroke-dasharray 1s cubic-bezier(0.4,0,0.2,1); }
+    .donut-svg { width: 108px; height: 108px; transform: rotate(-90deg); }
+    .donut-bg   { fill: none; stroke: var(--border2); stroke-width: 13; }
+    .donut-pass { fill: none; stroke: var(--green); stroke-width: 13; stroke-linecap: round; transition: stroke-dasharray 1s cubic-bezier(0.4,0,0.2,1); }
+    .donut-fail { fill: none; stroke: var(--red);   stroke-width: 13; stroke-linecap: round; transition: stroke-dasharray 1s cubic-bezier(0.4,0,0.2,1); }
     .donut-center {
       position: absolute; inset: 0;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
     }
-    .donut-pct { font-size: 1.4rem; font-weight: 800; color: var(--text); line-height: 1; }
-    .donut-sub { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-top: 2px; }
+    .donut-pct { font-size: 1.35rem; font-weight: 800; color: var(--text); line-height: 1; }
+    .donut-sub { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-top: 2px; }
     .donut-legend { flex: 1; }
-    .donut-legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.82rem; }
+    .donut-legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.81rem; }
     .donut-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .donut-legend-label { color: var(--text2); }
     .donut-legend-count { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    /* ─── Per-metric bar chart ──────────────────────────────────── */
+    /* ── Per-metric bar chart ── */
     .metric-chart-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -240,12 +224,12 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       overflow: hidden;
     }
     .chart-title {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.4px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .metric-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .metric-bar-row:last-child { margin-bottom: 0; }
@@ -260,7 +244,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .metric-bar-track {
       flex: 1;
-      height: 7px;
+      height: 6px;
       background: var(--border);
       border-radius: 4px;
       overflow: hidden;
@@ -279,22 +263,22 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-variant-numeric: tabular-nums;
     }
 
-    /* ─── Section headers ───────────────────────────────────────── */
+    /* ── Section headers ── */
     .section-header {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.6px;
       color: var(--muted);
       margin-bottom: 10px;
-      margin-top: 28px;
+      margin-top: 26px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
     .section-header::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-    /* ─── Metrics table ─────────────────────────────────────────── */
+    /* ── Metrics table ── */
     .metrics-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -305,7 +289,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     .metrics-table th {
       background: var(--surface2);
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.1px;
@@ -313,46 +297,48 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
-    .metrics-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 0.83rem; }
+    .metrics-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
     .metrics-table tr:last-child td { border-bottom: none; }
     .metrics-table tbody tr:hover td { background: var(--surface2); }
     .mbar-wrap { display: flex; align-items: center; gap: 10px; }
     .mbar { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; max-width: 180px; }
     .mbar-fill { height: 100%; border-radius: 3px; }
 
-    /* ─── Search + filter ───────────────────────────────────────── */
+    /* ── Search + filter ── */
     .toolbar {
       display: flex;
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
-      margin-top: 28px;
+      margin-top: 26px;
       flex-wrap: wrap;
     }
-    .search-wrap { position: relative; flex: 1; min-width: 180px; max-width: 320px; }
+    .search-wrap { position: relative; flex: 1; min-width: 180px; max-width: 300px; }
     .search-input {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 7px 12px 7px 32px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text);
       outline: none;
       transition: border-color 0.2s;
+      font-family: inherit;
     }
     .search-input::placeholder { color: var(--muted); }
-    .search-input:focus { border-color: var(--accent); }
+    .search-input:focus { border-color: var(--acc); }
     .search-icon {
       position: absolute;
-      left: 10px; top: 50%;
+      left: 9px; top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
-      font-size: 0.75rem;
       pointer-events: none;
+      display: flex;
+      align-items: center;
     }
     .filter-label {
-      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      font-size: 0.67rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: 1.2px; color: var(--muted);
     }
     .filter-btn {
@@ -366,14 +352,15 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       cursor: pointer;
       transition: all 0.15s;
       white-space: nowrap;
+      font-family: inherit;
     }
-    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
-    .filter-btn.active     { background: rgba(124,111,255,0.15); border-color: var(--accent); color: var(--accent3); }
-    .filter-btn.active-pass { background: rgba(52,211,153,0.12); border-color: var(--green); color: var(--green); }
-    .filter-btn.active-fail { background: rgba(248,113,113,0.12); border-color: var(--red); color: var(--red); }
+    .filter-btn:hover { border-color: var(--border2); color: var(--text2); }
+    .filter-btn.active      { background: rgba(249,115,22,0.1); border-color: var(--acc); color: var(--acc); }
+    .filter-btn.active-pass { background: rgba(34,197,94,0.1);  border-color: var(--green); color: var(--green); }
+    .filter-btn.active-fail { background: rgba(244,63,94,0.1);  border-color: var(--red);   color: var(--red); }
     .filter-count { margin-left: auto; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
 
-    /* ─── Results table ─────────────────────────────────────────── */
+    /* ── Results table ── */
     .results-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -384,7 +371,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     .results-table th {
       background: var(--surface2);
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.1px;
@@ -402,13 +389,14 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     .results-table .data-row.is-expanded td { background: var(--surface2); border-bottom-color: transparent; }
 
     .badge {
-      display: inline-flex; align-items: center; gap: 3px;
-      padding: 3px 9px; border-radius: 20px;
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap;
+      display: inline-flex; align-items: center;
+      padding: 2px 8px; border-radius: 4px;
+      font-size: 0.67rem; font-weight: 700; letter-spacing: 0.6px;
+      white-space: nowrap; font-family: 'SF Mono', 'Fira Code', monospace;
     }
-    .badge-pass { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
-    .badge-fail { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
-    .badge-agent { background: rgba(124,111,255,0.1); color: var(--accent3); border: 1px solid rgba(124,111,255,0.2); font-size: 0.62rem; }
+    .badge-pass  { background: rgba(34,197,94,0.1);  color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+    .badge-fail  { background: rgba(244,63,94,0.1);  color: var(--red);   border: 1px solid rgba(244,63,94,0.2); }
+    .badge-agent { background: rgba(56,189,248,0.08); color: var(--blue); border: 1px solid rgba(56,189,248,0.18); font-size: 0.62rem; }
 
     .test-name {
       font-weight: 500; color: var(--text);
@@ -416,7 +404,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-overflow: ellipsis; white-space: nowrap;
     }
     .test-sub {
-      font-size: 0.72rem; color: var(--muted); margin-top: 2px;
+      font-size: 0.71rem; color: var(--muted); margin-top: 2px;
       max-width: 340px; overflow: hidden;
       text-overflow: ellipsis; white-space: nowrap;
     }
@@ -424,31 +412,32 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     .score-track { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
     .score-fill { height: 100%; border-radius: 3px; }
     .score-num {
-      font-weight: 700; font-size: 0.82rem; min-width: 40px;
+      font-weight: 700; font-size: 0.81rem; min-width: 40px;
       text-align: right; font-variant-numeric: tabular-nums;
     }
     .metric-pills { display: flex; flex-wrap: wrap; gap: 4px; }
     .mpill {
-      font-size: 0.67rem; font-weight: 600;
-      padding: 2px 7px; border-radius: 4px;
+      font-size: 0.65rem; font-weight: 600;
+      padding: 2px 6px; border-radius: 4px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
     }
-    .mpill-pass { background: rgba(52,211,153,0.08); color: var(--green2); }
-    .mpill-fail { background: rgba(248,113,113,0.08); color: var(--red2); }
+    .mpill-pass { background: rgba(34,197,94,0.08);  color: #16a34a; }
+    .mpill-fail { background: rgba(244,63,94,0.08);  color: #e11d48; }
     .expand-btn {
       width: 22px; height: 22px; border-radius: 50%;
-      background: var(--surface3); border: 1px solid var(--border2);
+      background: var(--surface2); border: 1px solid var(--border2);
       display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 0.6rem;
       transition: all 0.2s; cursor: pointer; flex-shrink: 0;
     }
     .is-expanded .expand-btn {
       transform: rotate(180deg);
-      background: rgba(124,111,255,0.15);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: rgba(249,115,22,0.12);
+      border-color: var(--acc);
+      color: var(--acc);
     }
 
-    /* ─── Detail panel ──────────────────────────────────────────── */
+    /* ── Detail panel ── */
     .detail-row td {
       padding: 0 !important;
       border-bottom: 1px solid var(--border) !important;
@@ -456,7 +445,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     .detail-inner {
       display: none;
       padding: 20px 20px 24px;
-      background: #0a0a14;
+      background: var(--bg);
       border-top: 1px solid var(--border);
     }
     .detail-inner.open { display: block; }
@@ -465,7 +454,6 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: flex; gap: 2px;
       margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0;
     }
     .dtab {
       padding: 7px 14px;
@@ -478,7 +466,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       margin-bottom: -1px;
     }
     .dtab:hover { color: var(--text2); }
-    .dtab.active { color: var(--accent3); border-bottom-color: var(--accent); }
+    .dtab.active { color: var(--acc); border-bottom-color: var(--acc); }
 
     .dtab-panel { display: none; }
     .dtab-panel.active { display: block; }
@@ -497,14 +485,14 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       overflow: hidden;
     }
     .io-label {
-      font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+      font-size: 0.61rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: 1.2px; color: var(--muted);
-      padding: 8px 12px 6px;
+      padding: 7px 12px 6px;
       border-bottom: 1px solid var(--border);
       background: var(--surface2);
     }
     .io-content {
-      font-size: 0.8rem; color: #c4c4d8;
+      font-size: 0.79rem; color: #c4c4d8;
       white-space: pre-wrap; word-break: break-word;
       max-height: 180px; overflow-y: auto;
       line-height: 1.55; padding: 10px 12px;
@@ -523,7 +511,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       padding: 8px 14px;
       background: var(--surface2);
       border-bottom: 1px solid var(--border);
-      font-size: 0.62rem; font-weight: 700;
+      font-size: 0.61rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted);
     }
     .breakdown-row {
@@ -533,7 +521,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       grid-template-columns: 1fr 100px 52px 60px;
       align-items: center;
       gap: 10px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
     }
     .breakdown-row:last-child { border-bottom: none; }
     .bd-name { color: var(--text); }
@@ -542,36 +530,35 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     .bd-score { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
     .bd-reason {
       grid-column: 1 / -1;
-      font-size: 0.75rem; color: var(--muted);
+      font-size: 0.74rem; color: var(--muted);
       font-style: italic; padding: 0 0 2px;
       display: none;
     }
     .breakdown-row.has-reason .bd-reason { display: block; }
     .breakdown-row.has-reason { grid-template-rows: auto auto; }
 
-    /* Agent meta strip */
+    /* ── Agent meta strip ── */
     .agent-strip {
-      display: flex; flex-wrap: wrap; gap: 10px;
+      display: flex; flex-wrap: wrap; gap: 8px;
       margin-bottom: 14px;
     }
     .agent-chip {
       display: flex; align-items: center; gap: 6px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 6px 12px;
-      font-size: 0.78rem;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 11px;
+      font-size: 0.77rem;
     }
-    .agent-chip-icon { font-size: 0.9rem; }
-    .agent-chip-label { color: var(--muted); margin-right: 2px; }
-    .agent-chip-value { font-weight: 600; color: var(--text2); }
+    .agent-chip-label { color: var(--muted); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
+    .agent-chip-value { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 
-    /* ─── Trace Tree ─────────────────────────────────────────────── */
-    .trace-tree { position: relative; padding-left: 24px; }
+    /* ── Trace Tree — the differentiator ── */
+    .trace-tree { position: relative; padding-left: 26px; }
     .trace-tree::before {
       content: '';
       position: absolute;
-      left: 11px; top: 20px; bottom: 20px;
+      left: 11px; top: 22px; bottom: 22px;
       width: 2px;
-      background: linear-gradient(180deg, var(--accent) 0%, var(--border2) 100%);
+      background: linear-gradient(180deg, var(--acc) 0%, var(--border2) 100%);
       border-radius: 1px;
     }
     .trace-step {
@@ -581,17 +568,17 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     .trace-step:last-child { margin-bottom: 0; }
     .trace-dot {
       position: absolute;
-      left: -18px; top: 14px;
-      width: 12px; height: 12px;
+      left: -19px; top: 14px;
+      width: 10px; height: 10px;
       border-radius: 50%;
       border: 2px solid var(--bg);
       z-index: 1;
     }
-    .step-thought    .trace-dot { background: var(--accent3); }
-    .step-tool_call  .trace-dot { background: var(--green); }
+    .step-thought     .trace-dot { background: var(--slate); }
+    .step-tool_call   .trace-dot { background: var(--acc); }
     .step-observation .trace-dot { background: var(--blue); }
-    .step-llm_call   .trace-dot { background: var(--accent); }
-    .step-default    .trace-dot { background: var(--muted); }
+    .step-llm_call    .trace-dot { background: var(--blue); }
+    .step-default     .trace-dot { background: var(--muted); }
 
     .trace-card {
       background: var(--surface);
@@ -599,10 +586,10 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-radius: var(--radius);
       overflow: hidden;
     }
-    .step-thought    .trace-card { border-left: 3px solid var(--accent3); }
-    .step-tool_call  .trace-card { border-left: 3px solid var(--green); }
+    .step-thought     .trace-card { border-left: 3px solid var(--slate); }
+    .step-tool_call   .trace-card { border-left: 3px solid var(--acc); }
     .step-observation .trace-card { border-left: 3px solid var(--blue); }
-    .step-llm_call   .trace-card { border-left: 3px solid var(--accent); }
+    .step-llm_call    .trace-card { border-left: 3px solid var(--blue); }
 
     .trace-card-header {
       display: flex; align-items: center; gap: 8px;
@@ -613,51 +600,62 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       user-select: none;
     }
     .trace-type-badge {
-      font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.8px; padding: 2px 7px; border-radius: 4px;
+      font-size: 0.63rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; padding: 2px 7px; border-radius: 4px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      flex-shrink: 0;
     }
-    .step-thought    .trace-type-badge { background: rgba(167,139,250,0.15); color: var(--accent3); }
-    .step-tool_call  .trace-type-badge { background: rgba(52,211,153,0.12); color: var(--green); }
-    .step-observation .trace-type-badge { background: rgba(96,165,250,0.12); color: var(--blue); }
-    .step-llm_call   .trace-type-badge { background: rgba(124,111,255,0.12); color: var(--accent); }
-    .step-default    .trace-type-badge { background: rgba(96,96,120,0.15); color: var(--muted); }
+    .step-thought     .trace-type-badge { background: rgba(148,163,184,0.12); color: var(--slate); }
+    .step-tool_call   .trace-type-badge { background: rgba(249,115,22,0.12);  color: var(--acc); }
+    .step-observation .trace-type-badge { background: rgba(56,189,248,0.1);   color: var(--blue); }
+    .step-llm_call    .trace-type-badge { background: rgba(56,189,248,0.1);   color: var(--blue); }
+    .step-default     .trace-type-badge { background: rgba(80,80,95,0.15);    color: var(--muted); }
 
-    .trace-step-num { font-size: 0.68rem; color: var(--muted); margin-right: 2px; }
+    .trace-step-num { font-size: 0.67rem; color: var(--muted); font-family: 'SF Mono', 'Fira Code', monospace; flex-shrink: 0; }
+    .trace-preview-text {
+      font-size: 0.78rem; color: var(--text2);
+      flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      margin-left: 6px;
+    }
     .trace-latency {
       margin-left: auto;
-      font-size: 0.68rem; font-weight: 600;
+      font-size: 0.67rem; font-weight: 600;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
-    .trace-expand { font-size: 0.55rem; color: var(--muted); margin-left: 6px; transition: transform 0.2s; }
-    .trace-card.expanded .trace-expand { transform: rotate(180deg); }
+    .trace-expand-icon {
+      font-size: 0.52rem; color: var(--muted); margin-left: 6px;
+      transition: transform 0.2s; flex-shrink: 0;
+    }
+    .trace-card.expanded .trace-expand-icon { transform: rotate(180deg); }
 
     .trace-card-body {
       padding: 10px 12px;
-      display: none;
+      display: block; /* start expanded */
     }
-    .trace-card.expanded .trace-card-body { display: block; }
+    .trace-card:not(.expanded) .trace-card-body { display: none; }
     .trace-content {
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      font-size: 0.78rem; color: #c4c4d8;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 0.78rem; color: #c8c8e0;
       white-space: pre-wrap; word-break: break-word;
-      max-height: 220px; overflow-y: auto;
-      line-height: 1.5;
+      max-height: 240px; overflow-y: auto;
+      line-height: 1.55;
     }
     .trace-meta {
       margin-top: 8px;
-      font-size: 0.72rem; color: var(--muted);
+      font-size: 0.71rem; color: var(--muted);
     }
     .trace-meta-kv { display: inline-flex; gap: 4px; margin-right: 12px; }
     .trace-meta-key { color: var(--muted); }
     .trace-meta-val { color: var(--text2); font-weight: 600; }
 
-    /* ─── Tool Calls Panel ──────────────────────────────────────── */
+    /* ── Tool Calls Panel ── */
     .tool-calls-list { display: flex; flex-direction: column; gap: 8px; }
     .tool-call-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--green2);
+      border-left: 3px solid var(--acc);
       border-radius: var(--radius);
       overflow: hidden;
     }
@@ -671,21 +669,21 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .tool-call-name {
       font-family: 'SF Mono', 'Fira Code', monospace;
-      font-size: 0.82rem; font-weight: 600; color: var(--green);
+      font-size: 0.81rem; font-weight: 600; color: var(--acc);
     }
     .tool-call-card.has-error .tool-call-name { color: var(--red); }
-    .tool-call-latency { margin-left: auto; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .tool-call-expand { font-size: 0.55rem; color: var(--muted); margin-left: 6px; transition: transform 0.2s; }
+    .tool-call-latency { margin-left: auto; font-size: 0.67rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tool-call-expand { font-size: 0.52rem; color: var(--muted); margin-left: 6px; transition: transform 0.2s; }
     .tool-call-card.expanded .tool-call-expand { transform: rotate(180deg); }
     .tool-call-body { display: none; padding: 12px; border-top: 1px solid var(--border); }
     .tool-call-card.expanded .tool-call-body { display: block; }
     .tool-section-label {
-      font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+      font-size: 0.61rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: 1px; color: var(--muted); margin-bottom: 6px;
     }
     .tool-json {
       font-family: 'SF Mono', 'Fira Code', monospace;
-      font-size: 0.75rem; color: #c4c4d8;
+      font-size: 0.74rem; color: #c4c4d8;
       white-space: pre-wrap; word-break: break-word;
       background: var(--surface2); border: 1px solid var(--border);
       border-radius: 6px; padding: 8px 10px;
@@ -693,51 +691,55 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       line-height: 1.5; margin-bottom: 10px;
     }
     .tool-error {
-      background: rgba(248,113,113,0.06);
-      border: 1px solid rgba(248,113,113,0.2);
+      background: rgba(244,63,94,0.06);
+      border: 1px solid rgba(244,63,94,0.2);
       border-radius: 6px; padding: 8px 10px;
-      font-size: 0.78rem; color: var(--red);
+      font-size: 0.77rem; color: var(--red);
       font-family: 'SF Mono', 'Fira Code', monospace;
       white-space: pre-wrap;
     }
 
-    /* ─── Empty / no-data states ────────────────────────────────── */
+    /* ── Empty states ── */
     .empty-state {
       text-align: center; padding: 48px 24px; color: var(--muted);
     }
-    .empty-icon { font-size: 2rem; margin-bottom: 8px; }
     .empty-text { font-size: 0.88rem; }
 
     .no-data {
-      font-size: 0.8rem; color: var(--muted);
+      font-size: 0.79rem; color: var(--muted);
       font-style: italic; padding: 16px 0;
       text-align: center;
     }
 
-    /* ─── Footer ────────────────────────────────────────────────── */
+    /* ── Footer ── */
     .footer {
-      text-align: center; padding: 36px 48px 28px;
-      color: var(--muted); font-size: 0.75rem;
+      text-align: center; padding: 32px 40px 24px;
+      color: var(--muted); font-size: 0.74rem;
       border-top: 1px solid var(--border);
       margin-top: 60px;
     }
-    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a { color: var(--acc); text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
 
-    /* ─── Animations ────────────────────────────────────────────── */
+    /* ── Animations ── */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to   { opacity: 1; transform: translateY(0); }
     }
     .anim { animation: fadeUp 0.3s ease both; }
+
+    @media (max-width: 768px) {
+      .main { padding: 20px 16px 60px; }
+      .header { padding: 0 16px; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ── Header ─────────────────────────────────────────────── -->
+  <!-- Header -->
   <header class="header">
     <div class="header-left">
-      <div class="header-logo">◈ Rubric</div>
+      <div class="header-logo">&#9672; Rubric</div>
       <div class="header-divider"></div>
       <div class="header-subtitle">LLM &amp; Agent Evaluation</div>
     </div>
@@ -752,7 +754,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <div class="main">
 
-    <!-- ── Stat Cards ──────────────────────────────────────── -->
+    <!-- Stat Cards -->
     <div class="stats-grid">
       <div class="stat-card pass-rate">
         <div class="stat-value" id="statPassRate">—</div>
@@ -776,14 +778,14 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- ── Overview Row: Donut + Metric Bars ─────────────── -->
+    <!-- Overview Row: Donut + Metric Bars -->
     <div class="overview-row">
 
       <!-- Donut Chart -->
       <div class="donut-card">
         <div class="donut-wrap">
           <svg class="donut-svg" viewBox="0 0 110 110">
-            <circle class="donut-bg" cx="55" cy="55" r="40"/>
+            <circle class="donut-bg"   cx="55" cy="55" r="40"/>
             <circle class="donut-fail" cx="55" cy="55" r="40" id="donutFail"
               stroke-dasharray="0 251.2" stroke-dashoffset="0"/>
             <circle class="donut-pass" cx="55" cy="55" r="40" id="donutPass"
@@ -820,13 +822,18 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- ── Metrics Overview Table ───────────────────────── -->
+    <!-- Metrics Overview Table -->
     <div id="metricsSection"></div>
 
-    <!-- ── Toolbar ──────────────────────────────────────── -->
+    <!-- Toolbar -->
     <div class="toolbar">
       <div class="search-wrap">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
         <input type="text" class="search-input" id="searchInput" placeholder="Search test cases…" oninput="applyFilter()"/>
       </div>
       <span class="filter-label">Show</span>
@@ -836,7 +843,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       <span class="filter-count" id="filterCount"></span>
     </div>
 
-    <!-- ── Results Table ─────────────────────────────────── -->
+    <!-- Results Table -->
     <div class="results-card">
       <table class="results-table" id="resultsTable">
         <thead>
@@ -851,17 +858,16 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
         <tbody id="resultsBody"></tbody>
       </table>
       <div class="empty-state" id="emptyState" style="display:none">
-        <div class="empty-icon">🔍</div>
         <div class="empty-text">No results match the current filter.</div>
       </div>
     </div>
 
   </div>
 
-  <!-- ── Footer ────────────────────────────────────────────── -->
+  <!-- Footer -->
   <div class="footer">
-    Generated by <a href="https://github.com/kareemrashed/rubric-eval" target="_blank">◈ Rubric</a>
-    &nbsp;·&nbsp; The independent LLM &amp; agent evaluation framework
+    Generated by <a href="https://github.com/kareemrashed/rubric-eval" target="_blank">Rubric</a>
+    &nbsp;&middot;&nbsp; rubric-eval
   </div>
 
   <script>
@@ -872,7 +878,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     let currentFilter = 'all';
     let searchQuery = '';
 
-    // ── Helpers ────────────────────────────────────────────────────────────────
+    // ── Helpers ──────────────────────────────────────────────────────────────
     function escHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -884,7 +890,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function scoreColor(s) {
       if (s >= 0.8) return 'var(--green)';
-      if (s >= 0.5) return 'var(--yellow)';
+      if (s >= 0.5) return 'var(--acc)';
       return 'var(--red)';
     }
 
@@ -899,11 +905,11 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       return JSON.stringify(obj, null, 2);
     }
 
-    // ── Header setup ───────────────────────────────────────────────────────────
+    // ── Header setup ─────────────────────────────────────────────────────────
     document.getElementById('statPassRate').textContent = PASS_RATE_PCT + '%';
 
     const rawDate = document.getElementById('headerDate').textContent;
-    if (rawDate) {
+    if (rawDate && rawDate.trim()) {
       try {
         const d = new Date(rawDate);
         document.getElementById('headerDate').textContent =
@@ -915,11 +921,11 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     const durEl = document.getElementById('headerDuration');
     if (durEl.textContent.trim()) durEl.style.display = '';
 
-    // ── Donut Chart ────────────────────────────────────────────────────────────
-    const total   = summary.total   || 0;
-    const passed  = summary.passed  || 0;
-    const failed  = summary.failed  || 0;
-    const CIRC = 2 * Math.PI * 40; // circumference
+    // ── Donut Chart ──────────────────────────────────────────────────────────
+    const total  = summary.total  || 0;
+    const passed = summary.passed || 0;
+    const failed = summary.failed || 0;
+    const CIRC = 2 * Math.PI * 40;
 
     document.getElementById('legendPassed').textContent = passed;
     document.getElementById('legendFailed').textContent = failed;
@@ -928,23 +934,18 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     setTimeout(() => {
       if (total > 0) {
-        const passArc  = (passed / total) * CIRC;
-        const failArc  = (failed / total) * CIRC;
-        const passOffset = 0;
-        const failOffset = -passArc;
-
-        const passEl = document.getElementById('donutPass');
-        const failEl = document.getElementById('donutFail');
-
+        const passArc = (passed / total) * CIRC;
+        const failArc = (failed / total) * CIRC;
+        const passEl  = document.getElementById('donutPass');
+        const failEl  = document.getElementById('donutFail');
         passEl.style.strokeDasharray  = passArc + ' ' + (CIRC - passArc);
         passEl.style.strokeDashoffset = '0';
-
         failEl.style.strokeDasharray  = failArc + ' ' + (CIRC - failArc);
-        failEl.style.strokeDashoffset = -(passArc) + '';
+        failEl.style.strokeDashoffset = -passArc + '';
       }
     }, 150);
 
-    // ── Per-Metric bar chart ───────────────────────────────────────────────────
+    // ── Per-Metric bar chart ─────────────────────────────────────────────────
     const metricsData = DATA.metrics || {};
     const metricNames = Object.keys(metricsData);
     const barsContainer = document.getElementById('metricBarsContainer');
@@ -973,7 +974,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       }, 200);
     }
 
-    // ── Metrics Overview Table ─────────────────────────────────────────────────
+    // ── Metrics Overview Table ───────────────────────────────────────────────
     const metricsSection = document.getElementById('metricsSection');
     if (metricNames.length > 0) {
       const rows = metricNames.map(name => {
@@ -987,7 +988,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div class="mbar">
                 <div class="mbar-fill" style="width:${m.pass_rate*100}%;background:${col}"></div>
               </div>
-              <span style="color:${col};font-weight:700;font-size:0.8rem">${pct}%</span>
+              <span style="color:${col};font-weight:700;font-size:0.79rem">${pct}%</span>
             </div>
           </td>
           <td style="font-variant-numeric:tabular-nums;font-weight:600;color:${col}">${m.avg_score.toFixed(3)}</td>
@@ -1007,35 +1008,40 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>`;
     }
 
-    // ── Results Table ──────────────────────────────────────────────────────────
-    const tbody = document.getElementById('resultsBody');
+    // ── Trace type labels ────────────────────────────────────────────────────
+    const TYPE_LABELS = {
+      thought: 'THINK', tool_call: 'CALL', observation: 'RESULT', llm_call: 'LLM'
+    };
 
-    function buildTraceTree(trace) {
+    // ── Build trace tree ─────────────────────────────────────────────────────
+    function buildTraceTree(trace, idxPrefix) {
       if (!trace || trace.length === 0) {
         return '<div class="no-data">No trace steps recorded.</div>';
       }
-      const ICONS = {
-        thought: '🧠', tool_call: '🔧', observation: '👁', llm_call: '🤖'
-      };
       const steps = trace.map((step, i) => {
-        const typeClass = 'step-' + (step.type || 'default').replace(/[^a-z_]/g,'');
-        const icon = ICONS[step.type] || '◦';
+        const typeClass = 'step-' + (step.type || 'default').replace(/[^a-z_]/g, '');
+        const label = TYPE_LABELS[step.type] || (step.type ? step.type.toUpperCase() : 'STEP');
         const latencyStr = step.latency_ms != null ? fmtMs(step.latency_ms) : '';
-        const contentPreview = step.content ? step.content.slice(0, 80) + (step.content.length > 80 ? '…' : '') : '';
+        const contentPreview = step.content
+          ? step.content.slice(0, 90) + (step.content.length > 90 ? '…' : '')
+          : '';
         const metaEntries = step.metadata ? Object.entries(step.metadata) : [];
         const metaHtml = metaEntries.length > 0
-          ? metaEntries.map(([k,v]) => `<span class="trace-meta-kv"><span class="trace-meta-key">${escHtml(k)}:</span><span class="trace-meta-val">${escHtml(String(v))}</span></span>`).join('')
+          ? metaEntries.map(([k,v]) =>
+              `<span class="trace-meta-kv"><span class="trace-meta-key">${escHtml(k)}:</span><span class="trace-meta-val">${escHtml(String(v))}</span></span>`
+            ).join('')
           : '';
+        const cardId = 'tc-' + idxPrefix + '-' + i;
 
         return `<div class="trace-step ${typeClass}">
           <div class="trace-dot"></div>
-          <div class="trace-card" id="tc-${i}">
-            <div class="trace-card-header" onclick="toggleTrace(${i})">
+          <div class="trace-card expanded" id="${cardId}">
+            <div class="trace-card-header" onclick="toggleTrace('${cardId}')">
               <span class="trace-step-num">#${i+1}</span>
-              <span class="trace-type-badge">${icon} ${escHtml(step.type || 'step')}</span>
-              <span style="font-size:0.78rem;color:var(--text2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:8px">${escHtml(contentPreview)}</span>
+              <span class="trace-type-badge">${label}</span>
+              <span class="trace-preview-text">${escHtml(contentPreview)}</span>
               ${latencyStr ? `<span class="trace-latency">${latencyStr}</span>` : ''}
-              <span class="trace-expand">▼</span>
+              <span class="trace-expand-icon">&#9660;</span>
             </div>
             <div class="trace-card-body">
               <div class="trace-content">${escHtml(step.content || '')}</div>
@@ -1047,7 +1053,8 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       return `<div class="trace-tree">${steps}</div>`;
     }
 
-    function buildToolCalls(toolCalls) {
+    // ── Build tool calls ─────────────────────────────────────────────────────
+    function buildToolCalls(toolCalls, idxPrefix) {
       if (!toolCalls || toolCalls.length === 0) {
         return '<div class="no-data">No tool calls recorded.</div>';
       }
@@ -1062,12 +1069,13 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
           ? `<div class="tool-section-label" style="margin-top:10px">Output</div>
              <div class="tool-json">${escHtml(tc.output)}</div>`
           : '';
-        return `<div class="tool-call-card ${hasError ? 'has-error' : ''}" id="tcc-${i}">
-          <div class="tool-call-header" onclick="toggleToolCall(${i})">
+        const cardId = 'tcc-' + idxPrefix + '-' + i;
+        return `<div class="tool-call-card ${hasError ? 'has-error' : ''}" id="${cardId}">
+          <div class="tool-call-header" onclick="toggleToolCall('${cardId}')">
             <span class="tool-call-name">${escHtml(tc.name)}()</span>
             ${latencyStr ? `<span class="tool-call-latency">${latencyStr}</span>` : ''}
             ${hasError ? '<span class="badge badge-fail" style="margin-left:4px">error</span>' : ''}
-            <span class="tool-call-expand">▼</span>
+            <span class="tool-call-expand">&#9660;</span>
           </div>
           <div class="tool-call-body">
             <div class="tool-section-label">Arguments</div>
@@ -1080,11 +1088,43 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       return `<div class="tool-calls-list">${cards}</div>`;
     }
 
+    // ── Build agent meta chips ────────────────────────────────────────────────
+    function buildAgentMeta(result) {
+      const chips = [];
+      if (result.latency_ms != null) {
+        chips.push(`<div class="agent-chip"><span class="agent-chip-label">Latency</span><span class="agent-chip-value">${fmtMs(result.latency_ms)}</span></div>`);
+      }
+      if (result.cost_usd != null) {
+        chips.push(`<div class="agent-chip"><span class="agent-chip-label">Cost</span><span class="agent-chip-value">$${result.cost_usd.toFixed(5)}</span></div>`);
+      }
+      if (result.token_usage) {
+        const t = result.token_usage;
+        const parts = [];
+        if (t.input  != null) parts.push('in: ' + t.input);
+        if (t.output != null) parts.push('out: ' + t.output);
+        if (parts.length)
+          chips.push(`<div class="agent-chip"><span class="agent-chip-label">Tokens</span><span class="agent-chip-value">${parts.join(' / ')}</span></div>`);
+      }
+      if (result.trace && result.trace.length > 0) {
+        chips.push(`<div class="agent-chip"><span class="agent-chip-label">Steps</span><span class="agent-chip-value">${result.trace.length}</span></div>`);
+      }
+      if (result.tool_calls && result.tool_calls.length > 0) {
+        chips.push(`<div class="agent-chip"><span class="agent-chip-label">Tool Calls</span><span class="agent-chip-value">${result.tool_calls.length}</span></div>`);
+      }
+      if (result.expected_tools && result.expected_tools.length > 0) {
+        chips.push(`<div class="agent-chip"><span class="agent-chip-label">Expected Tools</span><span class="agent-chip-value">${escHtml(result.expected_tools.join(', '))}</span></div>`);
+      }
+      return chips.length > 0 ? `<div class="agent-strip">${chips.join('')}</div>` : '';
+    }
+
+    // ── Render results ───────────────────────────────────────────────────────
+    const tbody = document.getElementById('resultsBody');
+
     DATA.results.forEach((result, idx) => {
       const color = scoreColor(result.overall_score);
       const badge = result.passed
-        ? '<span class="badge badge-pass">✓ PASS</span>'
-        : '<span class="badge badge-fail">✗ FAIL</span>';
+        ? '<span class="badge badge-pass">PASS</span>'
+        : '<span class="badge badge-fail">FAIL</span>';
       const agentBadge = result.is_agent
         ? '<span class="badge badge-agent" style="margin-left:4px">AGENT</span>'
         : '';
@@ -1097,7 +1137,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       const nameText = result.name || ('Test #' + (idx + 1));
       const subText  = result.name ? result.input : '';
 
-      // ── Data row ──
+      // Data row
       const dataRow = document.createElement('tr');
       dataRow.className = 'data-row';
       dataRow.dataset.idx    = idx;
@@ -1118,19 +1158,20 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
           </div>
         </td>
         <td><div class="metric-pills">${pills}</div></td>
-        <td><div class="expand-btn">▼</div></td>`;
+        <td><div class="expand-btn">&#9660;</div></td>`;
       dataRow.onclick = () => toggleDetail(idx);
       tbody.appendChild(dataRow);
 
-      // ── Build detail tabs ──
-      const hasMeta = result.latency_ms != null || result.cost_usd != null || result.token_usage;
+      // Build detail content
       const agentMetaHtml = result.is_agent ? buildAgentMeta(result) : '';
       const hasTrace = result.is_agent && result.trace && result.trace.length > 0;
       const hasTools = result.is_agent && result.tool_calls && result.tool_calls.length > 0;
 
-      let tabs = `<div class="dtab active" onclick="switchTab(${idx},'io',this)">I/O</div>`;
-      tabs += `<div class="dtab" onclick="switchTab(${idx},'metrics',this)">Metrics</div>`;
-      if (hasTrace) tabs += `<div class="dtab" onclick="switchTab(${idx},'trace',this)">Trace (${result.trace.length})</div>`;
+      // Build tabs — for agents with trace, default to trace tab
+      const defaultTab = (hasTrace) ? 'trace' : 'io';
+      let tabs = `<div class="dtab ${defaultTab==='io'?'active':''}" onclick="switchTab(${idx},'io',this)">I/O</div>`;
+      tabs += `<div class="dtab ${defaultTab==='metrics'?'active':''}" onclick="switchTab(${idx},'metrics',this)">Metrics</div>`;
+      if (hasTrace) tabs += `<div class="dtab ${defaultTab==='trace'?'active':''}" onclick="switchTab(${idx},'trace',this)">Trace (${result.trace.length})</div>`;
       if (hasTools) tabs += `<div class="dtab" onclick="switchTab(${idx},'tools',this)">Tool Calls (${result.tool_calls.length})</div>`;
 
       // Metric breakdown rows
@@ -1142,8 +1183,8 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="bd-bar"><div class="bd-bar-fill" style="width:${m.score*100}%;background:${c}"></div></div>
           <span class="bd-score" style="color:${c}">${m.score.toFixed(3)}</span>
           ${m.passed
-            ? '<span class="badge badge-pass" style="font-size:0.62rem;padding:2px 7px">PASS</span>'
-            : '<span class="badge badge-fail" style="font-size:0.62rem;padding:2px 7px">FAIL</span>'}
+            ? '<span class="badge badge-pass" style="font-size:0.62rem;padding:2px 6px">PASS</span>'
+            : '<span class="badge badge-fail" style="font-size:0.62rem;padding:2px 6px">FAIL</span>'}
           ${hasReason ? `<div class="bd-reason">${escHtml(m.reason)}</div>` : ''}
         </div>`;
       }).join('');
@@ -1155,7 +1196,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
            </div>`
         : '';
 
-      // ── Detail row ──
+      // Detail row
       const detailRow = document.createElement('tr');
       detailRow.className = 'detail-row';
       detailRow.dataset.idx    = idx;
@@ -1168,7 +1209,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
             <div class="detail-tabs" id="tabs-${idx}">${tabs}</div>
 
             <!-- I/O Panel -->
-            <div class="dtab-panel active" id="panel-${idx}-io">
+            <div class="dtab-panel ${defaultTab==='io'?'active':''}" id="panel-${idx}-io">
               <div class="io-grid">
                 <div class="io-box">
                   <div class="io-label">Input</div>
@@ -1183,7 +1224,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
             </div>
 
             <!-- Metrics Panel -->
-            <div class="dtab-panel" id="panel-${idx}-metrics">
+            <div class="dtab-panel ${defaultTab==='metrics'?'active':''}" id="panel-${idx}-metrics">
               <div class="metric-breakdown">
                 <div class="breakdown-header">Metric Breakdown</div>
                 ${breakdownRows}
@@ -1191,75 +1232,47 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
             </div>
 
             <!-- Trace Panel -->
-            ${hasTrace ? `<div class="dtab-panel" id="panel-${idx}-trace">${buildTraceTree(result.trace)}</div>` : ''}
+            ${hasTrace ? `<div class="dtab-panel ${defaultTab==='trace'?'active':''}" id="panel-${idx}-trace">${buildTraceTree(result.trace, idx)}</div>` : ''}
 
             <!-- Tool Calls Panel -->
-            ${hasTools ? `<div class="dtab-panel" id="panel-${idx}-tools">${buildToolCalls(result.tool_calls)}</div>` : ''}
+            ${hasTools ? `<div class="dtab-panel" id="panel-${idx}-tools">${buildToolCalls(result.tool_calls, idx)}</div>` : ''}
           </div>
         </td>`;
       tbody.appendChild(detailRow);
     });
 
-    function buildAgentMeta(result) {
-      const chips = [];
-      if (result.latency_ms != null) {
-        chips.push(`<div class="agent-chip"><span class="agent-chip-icon">⏱</span><span class="agent-chip-label">Latency</span><span class="agent-chip-value">${fmtMs(result.latency_ms)}</span></div>`);
-      }
-      if (result.cost_usd != null) {
-        chips.push(`<div class="agent-chip"><span class="agent-chip-icon">💵</span><span class="agent-chip-label">Cost</span><span class="agent-chip-value">$${result.cost_usd.toFixed(5)}</span></div>`);
-      }
-      if (result.token_usage) {
-        const t = result.token_usage;
-        const parts = [];
-        if (t.input  != null) parts.push(`in: ${t.input}`);
-        if (t.output != null) parts.push(`out: ${t.output}`);
-        if (parts.length)
-          chips.push(`<div class="agent-chip"><span class="agent-chip-icon">🔢</span><span class="agent-chip-label">Tokens</span><span class="agent-chip-value">${parts.join(' / ')}</span></div>`);
-      }
-      if (result.trace && result.trace.length > 0) {
-        chips.push(`<div class="agent-chip"><span class="agent-chip-icon">📋</span><span class="agent-chip-label">Steps</span><span class="agent-chip-value">${result.trace.length}</span></div>`);
-      }
-      if (result.tool_calls && result.tool_calls.length > 0) {
-        chips.push(`<div class="agent-chip"><span class="agent-chip-icon">🔧</span><span class="agent-chip-label">Tool Calls</span><span class="agent-chip-value">${result.tool_calls.length}</span></div>`);
-      }
-      if (result.expected_tools && result.expected_tools.length > 0) {
-        chips.push(`<div class="agent-chip"><span class="agent-chip-icon">✅</span><span class="agent-chip-label">Expected Tools</span><span class="agent-chip-value">${result.expected_tools.join(', ')}</span></div>`);
-      }
-      return chips.length > 0 ? `<div class="agent-strip">${chips.join('')}</div>` : '';
-    }
-
-    // ── Tab switching ──────────────────────────────────────────────────────────
+    // ── Tab switching ─────────────────────────────────────────────────────────
     function switchTab(idx, panelName, tabEl) {
       const detail = document.getElementById('detail-' + idx);
       detail.querySelectorAll('.dtab-panel').forEach(p => p.classList.remove('active'));
       detail.querySelectorAll('.dtab').forEach(t => t.classList.remove('active'));
-      const panel = document.getElementById(`panel-${idx}-${panelName}`);
+      const panel = document.getElementById('panel-' + idx + '-' + panelName);
       if (panel) panel.classList.add('active');
       if (tabEl) tabEl.classList.add('active');
     }
 
-    // ── Row expand/collapse ────────────────────────────────────────────────────
+    // ── Row expand/collapse ───────────────────────────────────────────────────
     function toggleDetail(idx) {
-      const inner = document.getElementById('detail-' + idx);
+      const inner   = document.getElementById('detail-' + idx);
       const dataRow = tbody.querySelector('.data-row[data-idx="' + idx + '"]');
-      const isOpen = inner.classList.contains('open');
+      const isOpen  = inner.classList.contains('open');
       inner.classList.toggle('open', !isOpen);
       dataRow.classList.toggle('is-expanded', !isOpen);
     }
 
-    // ── Trace card expand ──────────────────────────────────────────────────────
-    function toggleTrace(i) {
-      const card = document.getElementById('tc-' + i);
+    // ── Trace card expand/collapse ────────────────────────────────────────────
+    function toggleTrace(cardId) {
+      const card = document.getElementById(cardId);
       if (card) card.classList.toggle('expanded');
     }
 
-    // ── Tool call expand ───────────────────────────────────────────────────────
-    function toggleToolCall(i) {
-      const card = document.getElementById('tcc-' + i);
+    // ── Tool call expand/collapse ─────────────────────────────────────────────
+    function toggleToolCall(cardId) {
+      const card = document.getElementById(cardId);
       if (card) card.classList.toggle('expanded');
     }
 
-    // ── Filter & Search ────────────────────────────────────────────────────────
+    // ── Filter & Search ───────────────────────────────────────────────────────
     function setFilter(f) {
       currentFilter = f;
       ['all','pass','fail'].forEach(id => {
@@ -1280,11 +1293,11 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
       let visible = 0;
 
       dataRows.forEach((row, i) => {
-        const passed = row.dataset.passed === '1';
-        const name   = row.dataset.name || '';
+        const isPassed = row.dataset.passed === '1';
+        const name     = row.dataset.name || '';
         const matchFilter = currentFilter === 'all'
-          || (currentFilter === 'pass' && passed)
-          || (currentFilter === 'fail' && !passed);
+          || (currentFilter === 'pass' && isPassed)
+          || (currentFilter === 'fail' && !isPassed);
         const matchSearch = !searchQuery || name.includes(searchQuery);
         const show = matchFilter && matchSearch;
         row.style.display = show ? '' : 'none';
@@ -1294,7 +1307,9 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       const total = dataRows.length;
       document.getElementById('filterCount').textContent =
-        (currentFilter === 'all' && !searchQuery) ? `${total} tests` : `${visible} of ${total} tests`;
+        (currentFilter === 'all' && !searchQuery)
+          ? total + ' tests'
+          : visible + ' of ' + total + ' tests';
       document.getElementById('emptyState').style.display = visible === 0 ? 'block' : 'none';
     }
 
