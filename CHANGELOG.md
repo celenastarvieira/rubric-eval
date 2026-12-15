@@ -27,7 +27,7 @@ auto-capture agent runs, evaluate tool calls and traces, catch regressions in CI
     and new/removed tests, with failing-metric reasons inline
   - `--output-md` renders a PR-comment-ready markdown diff
   - `--fail-on-regression` for CI exit codes
-- **GitHub Action** (`Kareem-Rashed/rubric-eval@v0.2.0`) — runs evals on PRs,
+- **GitHub Action** (`celenastarvieira/rubric-eval@v0.2.0`) — runs evals on PRs,
   compares against a committed baseline, and posts/updates a regression diff comment
 - CI workflow running the test suite on Python 3.9 / 3.11 / 3.13
 - Example: `examples/langgraph_eval.py` (runs with zero deps, no API keys)
@@ -43,7 +43,7 @@ auto-capture agent runs, evaluate tool calls and traces, catch regressions in CI
 - README and package description repositioned from "general LLM eval framework"
   to agent behavior testing
 
-[0.2.0]: https://github.com/Kareem-Rashed/rubric-eval/releases/tag/v0.2.0
+[0.2.0]: https://github.com/celenastarvieira/rubric-eval/tree/v0.2.0
 
 ## [0.1.0] — 2025-03-25
 
@@ -63,4 +63,4 @@ auto-capture agent runs, evaluate tool calls and traces, catch regressions in CI
 - Zero required dependencies — optional extras: `[semantic]`, `[rouge]`, `[openai]`, `[anthropic]`, `[all]`
 - Professional landing page at `docs/`
 
-[0.1.0]: https://github.com/kareemrashed/rubric-eval/releases/tag/v0.1.0
+[0.1.0]: https://github.com/celenastarvieira/rubric-eval/tree/v0.1.0

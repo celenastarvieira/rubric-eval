@@ -29,7 +29,7 @@ Examples:
   rubric run my_evals.py --output-json report.json --verbose
   rubric compare report.json --baseline evals/baseline.json --fail-on-regression
 
-Docs: https://github.com/kareem-rashed/rubric-eval
+Docs: https://github.com/celenastarvieira/rubric-eval
         """,
     )
 

@@ -14,7 +14,7 @@ and every contribution matters, no matter how small.
 ## Development Setup
 
 ```bash
-git clone https://github.com/kareemrashed/rubric-eval
+git clone https://github.com/celenastarvieira/rubric-eval
 cd rubric-eval
 pip install -e ".[dev]"
 ```

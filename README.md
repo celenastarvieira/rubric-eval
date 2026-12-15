@@ -6,7 +6,7 @@
 </div>
 
 [![PyPI version](https://badge.fury.io/py/rubric-eval.svg)](https://pypi.org/project/rubric-eval/)
-[![CI](https://github.com/Kareem-Rashed/rubric-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/Kareem-Rashed/rubric-eval/actions/workflows/ci.yml)
+[![CI](https://github.com/celenastarvieira/rubric-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/celenastarvieira/rubric-eval/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
@@ -17,6 +17,8 @@
 Your agent passed every manual check. Then a prompt tweak shipped, and it quietly stopped calling `lookup_order` and started answering from memory. The responses still *look* fine — string-match evals and LLM judges that only see the final output can't catch it.
 
 Rubric tests the **behavior**: which tools were called, with what arguments, in what order, whether forbidden tools were avoided, how clean the reasoning trace was, and how fast it ran. Zero required dependencies, fully local, MIT.
+
+Install the upstream PyPI package with:
 
 ```bash
 pip install rubric-eval
@@ -91,7 +93,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Kareem-Rashed/rubric-eval@v0.2.0
+      - uses: celenastarvieira/rubric-eval@v0.2.0
         with:
           eval-file: evals/regression.py
           baseline: evals/baseline.json
@@ -226,16 +228,18 @@ See [ROADMAP.md](ROADMAP.md). Next up: auto-capture for CrewAI, the OpenAI Agent
 
 ## Contributing
 
-Contributions are welcome — the [issues](https://github.com/Kareem-Rashed/rubric-eval/issues) tagged `good first issue` are genuinely scoped to a first PR.
+Open an [issue](https://github.com/celenastarvieira/rubric-eval/issues) for bugs or feature requests. Contact [Celena Vieira](mailto:celenastarvieira@gmail.com) for questions about this repository.
 
 ```bash
-git clone https://github.com/Kareem-Rashed/rubric-eval
+git clone https://github.com/celenastarvieira/rubric-eval
 cd rubric-eval
 pip install -e ".[dev]"
 pytest tests/
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+Based on [Kareem Rashed’s Rubric project](https://github.com/Kareem-Rashed/rubric-eval).
 
 ## License
 
