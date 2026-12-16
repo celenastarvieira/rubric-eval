@@ -239,8 +239,8 @@ pytest tests/
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-Based on [Kareem Rashed’s Rubric project](https://github.com/Kareem-Rashed/rubric-eval).
+Based on Kareem Rashed’s Rubric project.
 
 ## License
 
-MIT © [Kareem Rashed](https://github.com/Kareem-Rashed)
+MIT © Kareem Rashed. See [LICENSE](LICENSE).
