@@ -239,8 +239,8 @@ pytest tests/
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-Based on Kareem Rashed’s Rubric project.
+Maintained by [Celena Vieira](https://github.com/celenastarvieira).
 
 ## License
 
-MIT © Kareem Rashed. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
