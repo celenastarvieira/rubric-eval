@@ -53,11 +53,11 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/kareemrashed/rubric-eval"
-Documentation = "https://github.com/kareemrashed/rubric-eval#readme"
-Repository = "https://github.com/kareemrashed/rubric-eval"
-"Bug Tracker" = "https://github.com/kareemrashed/rubric-eval/issues"
-Changelog = "https://github.com/kareemrashed/rubric-eval/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/celenastarvieira/rubric-eval"
+Documentation = "https://github.com/celenastarvieira/rubric-eval#readme"
+Repository = "https://github.com/celenastarvieira/rubric-eval"
+"Bug Tracker" = "https://github.com/celenastarvieira/rubric-eval/issues"
+Changelog = "https://github.com/celenastarvieira/rubric-eval/blob/main/CHANGELOG.md"
 
 [project.scripts]
 rubric = "rubriceval.cli.main:main"

@@ -5,7 +5,7 @@
 [![PyPI version](https://badge.fury.io/py/rubric-eval.svg)](https://badge.fury.io/py/rubric-eval)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![GitHub Stars](https://img.shields.io/github/stars/kareemrashed/rubric-eval?style=social)](https://github.com/kareemrashed/rubric-eval)
+[![GitHub Stars](https://img.shields.io/github/stars/celenastarvieira/rubric-eval?style=social)](https://github.com/celenastarvieira/rubric-eval)
 
 > **Not owned by any AI company. Open source forever.**
 >
@@ -330,7 +330,7 @@ rubric.evaluate(
 Rubric is built in the open. Contributions welcome!
 
 ```bash
-git clone https://github.com/kareemrashed/rubric-eval
+git clone https://github.com/celenastarvieira/rubric-eval
 cd rubric-eval
 pip install -e ".[dev]"
 pytest tests/
@@ -342,7 +342,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 
-MIT © [Kareem Rashed](https://github.com/kareemrashed)
+MIT © Kareem Rashed
 
 ---
 
